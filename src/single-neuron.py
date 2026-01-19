@@ -2,9 +2,9 @@ import numpy as np
 
 
 class Neuron:
-    def __init__(self):
-        self.a = 1.0
-        self.b = 1.0
+    def __init__(self, a=1.0, b=1.0):
+        self.a = a
+        self.b = b
 
     def forward(self, x):
         return self.a * x + self.b
@@ -12,8 +12,8 @@ class Neuron:
     def train(self, x, y, learning_rate=1e-5, epochs=3e6):
         n = len(x)
         for epoch in range(int(epochs) + 1):
-            y_pred = self.forward(x)
-            error = y_pred - y
+            y_hat = self.forward(x)
+            error = y_hat - y
 
             # Correct gradient formulas (batch)
             da = np.dot(error, x) / n
